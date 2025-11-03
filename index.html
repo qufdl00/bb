@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>찌라시/불법사이트 배너 보드 – B급 모드</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --grid-gap:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:#fff; font-family:'Do Hyeon','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+    overflow-x:hidden; filter:contrast(1.3) saturate(1.3);
+  }
+  .noise{position:fixed; inset:0; pointer-events:none; mix-blend-mode:overlay; opacity:.3; background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px, transparent 1px 2px),
+    radial-gradient(circle at 20% 10%,rgba(255,255,255,.05),transparent 40%),
+    radial-gradient(circle at 80% 60%,rgba(255,255,255,.04),transparent 40%)}
+  .scanline{position:fixed; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 2px, transparent 2px 4px); opacity:.15; mix-blend-mode:soft-light}
+
+  header{display:none}
+
+  .board{
+    padding:24px; 
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:var(--grid-gap);
+  }
+
+  .banner{
+    position:relative; height:140px; border-radius:0; overflow:hidden; display:flex; flex-direction:column; justify-content:center; padding:14px 16px; user-select:none;
+    border:1.5px solid rgba(255,255,255,.18); box-shadow:0 0 0 2px rgba(255,255,255,.06) inset, 0 12px 28px rgba(0,0,0,.7);
+    isolation:isolate; animation:flickerBg 1.5s infinite alternate ease-in-out;
+    background: linear-gradient(135deg, var(--a), var(--b));
+  }
+  @keyframes flickerBg {
+    0%{filter:brightness(1)} 50%{filter:brightness(1.3)} 100%{filter:brightness(0.9)}
+  }
+  .banner:before{content:""; position:absolute; inset:-2px; border-radius:0; pointer-events:none;
+    background:conic-gradient(from 0deg, #fff0 0 55%, rgba(255,255,255,.5) 60% 70%, #fff0 75% 100%);
+    -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding:2px; animation:spin var(--ring,2.2s) linear infinite; opacity:.45}
+  @keyframes spin{to{transform:rotate(1turn)}}
+
+  .banner .row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .logo{font-family:'Montserrat',sans-serif; font-weight:900; font-size:30px; letter-spacing:.5px; text-shadow:0 1px 0 #000, 0 0 6px rgba(255,255,255,.6); animation:textBlink 1.2s steps(2,end) infinite}
+  @keyframes textBlink {50%{opacity:.5}}
+  .tag{font-size:12px; font-weight:900; padding:3px 6px; border-radius:0; color:#000; background:#fff; box-shadow:0 2px 0 rgba(0,0,0,.4); animation:tagFlash 1.8s infinite alternate}
+  @keyframes tagFlash {0%{filter:brightness(1)} 100%{filter:brightness(2)}}
+  .deal{font-size:22px; font-weight:900; text-shadow:0 2px 0 rgba(0,0,0,.6), 0 0 14px currentColor; animation:dealFlicker 2s infinite steps(3,end)}
+  @keyframes dealFlicker{40%{opacity:.6} 60%{opacity:1} 80%{opacity:.5}}
+  .sub{font-size:12px; opacity:.98; line-height:1.15; animation:subBlink 2.4s infinite ease-in-out}
+  @keyframes subBlink {0%,100%{opacity:1}50%{opacity:.7}}
+  .stroke{color:#fff; text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 0 14px rgba(0,0,0,.6)}
+
+  .badge{position:absolute; right:6px; bottom:6px; font-size:11px; font-weight:900; background:#000; color:#0ff; padding:5px 7px; border-radius:0; border:1px solid rgba(255,255,255,.25); box-shadow:0 0 10px rgba(0,255,255,.5); animation:badgeBlink 1.2s infinite alternate}
+  @keyframes badgeBlink{0%{opacity:1}100%{opacity:.4}}
+
+  .sticker{position:absolute; top:6px; right:6px; font-size:10px; font-weight:900; background:#fff; color:#111; padding:3px 7px; border-radius:0; box-shadow:0 2px 0 rgba(0,0,0,.5); animation:stickerFlash 1.5s infinite alternate}
+  @keyframes stickerFlash{0%{filter:brightness(1)}100%{filter:brightness(2)}}
+
+  .marquee{position:absolute; left:0; right:0; bottom:0; font-size:12px; font-weight:900; white-space:nowrap; background:rgba(255,255,255,.08); backdrop-filter:blur(2px); padding:2px 0; overflow:hidden; mix-blend-mode:overlay}
+  .marquee span{display:inline-block; padding-left:100%; animation:scroll var(--marq,8s) linear infinite}
+  @keyframes scroll{to{transform:translateX(-100%)}}
+
+  .c1{ --a:#2efcff; --b:#0076ff; --t:#00f6ff }
+  .c2{ --a:#ffe600; --b:#ff0066; --t:#ffdf00 }
+  .c3{ --a:#90ff00; --b:#00d18a; --t:#b6ff00 }
+  .c4{ --a:#ff7a00; --b:#8a2eff; --t:#ff9a00 }
+  .c5{ --a:#ff2e2e; --b:#ff7bd1; --t:#ff5d5d }
+  .c6{ --a:#00ffb7; --b:#00b3ff; --t:#00ffd0 }
+  .c7{ --a:#00ff00; --b:#ff00ff; --t:#ffff00 }
+  .c8{ --a:#ff00aa; --b:#00fff2; --t:#ffef00 }
+  .c9{ --a:#ff3300; --b:#00ff88; --t:#ffffff }
+  .c10{--a:#00a2ff; --b:#ffef00; --t:#ff00a2 }
+
+  .banner .deal{color:var(--t)}
+  .banner .tag{background:var(--t)}
+  .glow{position:absolute; inset:-30%; filter:blur(40px); background:radial-gradient(circle at 20% 30%, rgba(255,255,255,.35), transparent 40%), radial-gradient(circle at 80% 60%, rgba(255,255,255,.25), transparent 40%); pointer-events:none; animation:glowPulse 3s infinite ease-in-out}
+  @keyframes glowPulse{0%,100%{opacity:.3}50%{opacity:.6}}
+
+  .chip{font-size:10px; padding:2px 6px; border-radius:0; background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.25); animation:chipBlink 2s infinite alternate}
+  @keyframes chipBlink{0%{opacity:1}100%{opacity:.4}}
+  .fx-glitch{position:relative}
+  .fx-glitch::after{content:attr(data-g); position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; text-shadow:-1px 0 #0ff,1px 0 #f0f; opacity:.4; animation:gl 1s infinite}
+  @keyframes gl{0%,100%{transform:translate(0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(.5px,.5px)}}
+
+  .back-btn{
+    position:fixed; top:24px; left:24px; z-index:9999;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 14px;
+    border:1.5px solid rgba(255,255,255,.22);
+    box-shadow:0 0 0 2px rgba(255,255,255,.06) inset, 0 10px 24px rgba(0,0,0,.45);
+    background:linear-gradient(135deg, var(--a), var(--b));
+    color:#111;
+    font-family:'Montserrat',sans-serif; font-weight:900; letter-spacing:.2px;
+    font-size:16px; cursor:pointer; user-select:none;
+    isolation:isolate; animation:flickerBg 1.6s infinite alternate ease-in-out;
+  }
+  .back-btn:before{
+    content:""; position:absolute; inset:-2px; pointer-events:none;
+    background:conic-gradient(from 0deg, #fff0 0 55%, rgba(255,255,255,.55) 60% 70%, #fff0 75% 100%);
+    -webkit-mask: linear-gradient(#000,#000) content-box, linear-gradient(#000,#000);
+    -webkit-mask-composite: xor; mask-composite: exclude; padding:2px;
+    animation:spin 2.4s linear infinite; opacity:.45;
+  }
+  .back-btn .txt{position:relative; z-index:1; text-shadow:0 1px 0 #000, 0 0 8px rgba(255,255,255,.6)}
+  .back-btn .fx-glitch::after{content:attr(data-g); position:absolute; inset:0; pointer-events:none; mix-blend-mode:screen; text-shadow:-1px 0 #0ff,1px 0 #f0f; opacity:.45; animation:gl 1s infinite}
+  .back-btn:active{transform:translateY(1px)}
+</style>
+</head>
+<body class="bmode">
+  <button class="back-btn c7" id="backBtn" type="button" aria-label="되돌아가기">
+    <span class="fx-glitch txt" data-g="⟵ 되돌아가기">⟵ 되돌아가기</span>
+  </button>
+
+  <main class="board" id="board"></main>
+  <div class="noise"></div>
+  <div class="scanline"></div>
+
+<script>
+  const TEXT = [
+    '중·고등학생 시절, 누구나 한 번쯤은 들어가봤던 어둠의 경로.',
+    '무료 웹툰이나 영화를 공유하는 불법 사이트의 광고는 독특한 시각적 기억을 남긴다.',
+    '화면을 가득 채운 온라인 카지노 배너는 화려하고 번쩍이며 끊임없이 움직인다.',
+    '자극적인 타이포그래피와 현수막 같은 글씨, 눈이 아플 정도의 애니메이션.',
+    '과도한 그라데이션과 색의 혼합은 “정상적이지 않은 공간”의 긴장감을 만든다.',
+    '찌라시(ちらし)는 원래 일본어로 ‘흩뿌리다, 전단지’를 뜻한다.',
+    '한국에서는 길거리에서 나눠주던 가십성 전단지의 이미지로 자리 잡았다.',
+    '찌라시는 정보 전달이 주목적이라 시각적 완성도보다 내용의 밀도가 강조된다.',
+    '급히 만든 듯한 단순한 레이아웃, 원색 중심의 단조로운 컬러링.',
+    '과도하게 많은 텍스트가 작은 종이 위에 빼곡히 들어차 있다.',
+    '이미지를 넣더라도 글자가 겹쳐 가독성이 떨어지는 경우가 많다.',
+    '“내용을 다 담으려다 보니 아무것도 잘 보이지 않는” 아이러니한 결과.',
+    '이 단순하고 투박한 디자인은 아이돌 팬덤 문화에서 새로운 의미를 가진다.',
+    '명함 사이즈 스티커, 생일 카페 홍보물 등에서 찌라시 형식이 활용된다.',
+    '심플하고 원색적인 감각은 오히려 ‘B급 감성’으로 재해석된다.',
+    '브랜드나 독립 프로젝트에서도 이 스타일이 의도적으로 차용된다.',
+    '불법 사이트 광고는 화려한 빛과 움직임으로 사용자를 강제로 끌어들인다.',
+    '찌라시 디자인은 조잡하고 단순하지만 과잉된 정보가 독특한 매력을 만든다.',
+    '원색적 그래픽과 과잉 정보는 세대가 공유하는 B급 밈의 미감으로 남았다.',
+    '시각적 과잉은 맥락에 따라 전혀 다른 정서적 의미를 만들어낸다.'
+  ];
+
+  const LOGOS = ['어둠경로','무료웹툰','불법사이트','온라인카지노','찌라시','전단지','B급감성','밈','원색','과잉정보','긴장감','팬덤','생일카페','홍보물'];
+  const board = document.getElementById('board');
+  const colors = ['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10'];
+  function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+  function rand(min,max){return Math.random()*(max-min)+min}
+
+  function makeBanner(){
+    const el = document.createElement('article');
+    const c = pick(colors);
+    el.className = `banner ${c}`;
+    el.style.setProperty('--ring', `${rand(1.6,3.2).toFixed(2)}s`);
+    el.style.setProperty('--marq', `${rand(6,11).toFixed(2)}s`);
+
+    const logoTxt = pick(LOGOS);
+    el.innerHTML = `
+      <div class="glow"></div>
+      <div class="sticker">${pick(['텍스트과잉','B급','MEME','RAW'])}</div>
+      <div class="row" style="justify-content:space-between">
+        <div class="logo stroke fx-glitch" data-g="${logoTxt}">${logoTxt}</div>
+      </div>
+      <div class="row" style="gap:12px; align-items:flex-end; margin-top:2px">
+        <div class="deal">${pick(TEXT)}</div>
+      </div>
+      <div class="badge">B-LEVEL</div>
+      <div class="marquee"><span>${pick(TEXT)}</span></div>
+    `;
+    return el;
+  }
+
+  function seed(n=24){for(let i=0;i<n;i++) board.appendChild(makeBanner())}
+  seed(24);
+
+  // 되돌아가기 버튼 → 창 닫기 (히스토리 제거)
+  document.getElementById('backBtn').addEventListener('click', () => {
+    window.open('', '_self');
+    window.close();
+  });
+</script>
+</body>
+</html>
+
